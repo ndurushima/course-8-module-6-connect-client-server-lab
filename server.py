@@ -20,6 +20,10 @@ def get_events():
 @app.route("/events", methods=["POST"])
 def add_event():
     data = request.get_json()
+
+    if not data or "title" not in data:
+        return jsonify({"error": "Missing required fields"}), 400
+
     new_id = max((e["id"] for e in events), default=0) + 1
     new_event = {"id": new_id, "title": data["title"]}
     events.append(new_event)
